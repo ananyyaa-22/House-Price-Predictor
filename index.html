@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L&T Realty - Intelligent Property Price Predictor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-placeholder">L&T</div>
+                    <div class="brand-text">
+                        <h1>Intelligent Property Price Predictor</h1>
+                        <p>Advanced ML-powered pricing for informed real estate decisions</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="main-grid">
+            <!-- Input Form Section -->
+            <div class="form-section">
+                <div class="card">
+                    <div class="card__header">
+                        <h2>Property Details</h2>
+                        <p class="text-secondary">Enter property specifications for price prediction</p>
+                    </div>
+                    <div class="card__body">
+                        <form id="propertyForm" class="property-form">
+                            <!-- Location & Basic Details -->
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="location" class="form-label">Property Location *</label>
+                                    <select id="location" name="location" class="form-control" required>
+                                        <option value="">Select Location</option>
+                                        <option value="Mumbai">Mumbai</option>
+                                        <option value="Navi Mumbai">Navi Mumbai</option>
+                                        <option value="Delhi NCR">Delhi NCR</option>
+                                        <option value="Bengaluru">Bengaluru</option>
+                                        <option value="Hyderabad">Hyderabad</option>
+                                        <option value="Chennai">Chennai</option>
+                                        <option value="Pune">Pune</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="size" class="form-label">Property Size (sq ft) *</label>
+                                    <input type="number" id="size" name="size" class="form-control" min="300" max="2000" placeholder="Enter area" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="bhk" class="form-label">BHK Type *</label>
+                                    <select id="bhk" name="bhk" class="form-control" required>
+                                        <option value="">Select BHK</option>
+                                        <option value="1">1 BHK</option>
+                                        <option value="2">2 BHK</option>
+                                        <option value="3">3 BHK</option>
+                                        <option value="4">4 BHK</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="age" class="form-label">Property Age (years) *</label>
+                                    <input type="number" id="age" name="age" class="form-control" min="0" max="15" placeholder="Age in years" required>
+                                </div>
+                            </div>
+
+                            <!-- Floor Details -->
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="floor" class="form-label">Floor Number</label>
+                                    <input type="number" id="floor" name="floor" class="form-control" min="1" max="40" placeholder="Floor number">
+                                </div>
+                                <div class="form-group">
+                                    <label for="totalFloors" class="form-label">Total Floors</label>
+                                    <input type="number" id="totalFloors" name="totalFloors" class="form-control" min="10" max="40" placeholder="Total floors">
+                                </div>
+                            </div>
+
+                            <!-- Quality & Amenities Sliders -->
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="quality" class="form-label">Construction Quality (1-10)</label>
+                                    <input type="range" id="quality" name="quality" class="range-slider" min="1" max="10" value="7">
+                                    <span id="qualityValue" class="slider-value">7</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="amenities" class="form-label">Amenities Score (6-10)</label>
+                                    <input type="range" id="amenities" name="amenities" class="range-slider" min="6" max="10" value="8">
+                                    <span id="amenitiesValue" class="slider-value">8</span>
+                                </div>
+                            </div>
+
+                            <!-- Checkboxes for Features -->
+                            <div class="checkbox-section">
+                                <h4>Property Features</h4>
+                                <div class="checkbox-grid">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="parking" name="parking">
+                                        <span class="checkmark"></span>
+                                        Has Parking
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="gym" name="gym">
+                                        <span class="checkmark"></span>
+                                        Has Gym
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="pool" name="pool">
+                                        <span class="checkmark"></span>
+                                        Swimming Pool
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="security" name="security">
+                                        <span class="checkmark"></span>
+                                        24/7 Security
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="newLaunch" name="newLaunch">
+                                        <span class="checkmark"></span>
+                                        New Launch
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="readyToMove" name="readyToMove">
+                                        <span class="checkmark"></span>
+                                        Ready to Move
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Distance Inputs -->
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="metroDistance" class="form-label">Distance to Metro (km)</label>
+                                    <input type="number" id="metroDistance" name="metroDistance" class="form-control" min="0.5" max="10" step="0.1" placeholder="Distance">
+                                </div>
+                                <div class="form-group">
+                                    <label for="schoolDistance" class="form-label">Distance to School (km)</label>
+                                    <input type="number" id="schoolDistance" name="schoolDistance" class="form-control" min="0.2" max="5" step="0.1" placeholder="Distance">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="hospitalDistance" class="form-label">Distance to Hospital (km)</label>
+                                    <input type="number" id="hospitalDistance" name="hospitalDistance" class="form-control" min="0.3" max="8" step="0.1" placeholder="Distance">
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="button-row">
+                                <button type="submit" class="btn btn--primary" id="predictButton">Predict Price</button>
+                                <button type="button" id="resetForm" class="btn btn--secondary">Reset Form</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section">
+                <!-- Price Prediction Display -->
+                <div class="card prediction-card">
+                    <div class="card__header">
+                        <h2>Price Prediction</h2>
+                    </div>
+                    <div class="card__body">
+                        <div id="predictionResult" class="prediction-result">
+                            <div class="price-display">
+                                <div class="price-main">
+                                    <span class="currency">₹</span>
+                                    <span id="predictedPrice" class="price-value">--</span>
+                                    <span class="price-unit">lakhs</span>
+                                </div>
+                                <div id="priceRange" class="price-range hidden">
+                                    Range: ₹<span id="minPrice">--</span> - ₹<span id="maxPrice">--</span> lakhs
+                                </div>
+                            </div>
+                            <div id="confidenceLevel" class="confidence-indicator hidden">
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill"></div>
+                                </div>
+                                <span class="confidence-text">Confidence: <span id="confidenceValue">--</span>%</span>
+                            </div>
+                        </div>
+                        <div id="keyFactors" class="key-factors hidden">
+                            <h4>Key Price Factors</h4>
+                            <ul id="factorsList"></ul>
+                        </div>
+                        <div class="export-section">
+                            <button id="exportResults" class="btn btn--outline">Export Results</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model Information Panel -->
+                <div class="card model-info-card">
+                    <div class="card__header">
+                        <h3>Model Information</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="model-stats">
+                            <div class="stat-item">
+                                <div class="stat-label">Model Accuracy</div>
+                                <div class="stat-value">93.14%</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">Avg. Prediction Error</div>
+                                <div class="stat-value">±₹14.11 lakhs</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">Properties Analyzed</div>
+                                <div class="stat-value">5,000+</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">Last Updated</div>
+                                <div class="stat-value">Sept 2025</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Chart -->
+                <div class="card chart-card">
+                    <div class="card__header">
+                        <h3>Model Performance</h3>
+                    </div>
+                    <div class="card__body">
+                        <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/70793675e636d925337986bc18033c52/8658c2a7-e4ac-4ceb-b2e6-e9164d493dc1/ac19a464.png" alt="Model Performance Dashboard" class="performance-chart">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
